@@ -4,7 +4,7 @@
 
 * VeritestingListener Class is the entry point of Java Ranger. Through this listener JR intercept symbolic branch instructions and attempt to path-merge them by summarizing them as a constraint to be added on the path condition.
  
-* Main JR transformations happen in FixedPointWrapper Classs, which iterates different transformations until a fixed point is reached.
+* Main JR transformations happen in FixedPointWrapper Class, which iterates different transformations until a fixed point is reached.
  
 * JR also implements the single-path cases (called in the implementation SPFCases) through StaticChoiceGenerator, which allows JR to explore unsummarized behaviors of the region.
  
