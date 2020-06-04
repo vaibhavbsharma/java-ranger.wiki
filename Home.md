@@ -2,7 +2,7 @@
 
 * Java Ranger avoids path explosion by summarizing fragment of code into a constraint that can be added on the path condition. 
 
-* VeritestingListner Class is the entry point of Java Ranger. Through this listener JR intercept symbolic branch instructions and attempt to path-merge them by summarizing them as a constraint to be added on the path condition.
+* VeritestingListener Class is the entry point of Java Ranger. Through this listener JR intercept symbolic branch instructions and attempt to path-merge them by summarizing them as a constraint to be added on the path condition.
  
 * Main JR transformations happen in FixedPointWrapper Classs, which iterates different transformations until a fixed point is reached.
  
