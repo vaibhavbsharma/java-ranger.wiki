@@ -27,11 +27,6 @@
 
  * For more information please refer to the Java documentation of JR found here: [https://vaibhavbsharma.github.io/java-ranger/docs/index.html](https://vaibhavbsharma.github.io/java-ranger/docs/index.html). 
 
-## Adding new transformations to Java Ranger
-When considering a new transformation to be added to Java Ranger, you should first ask yourself if this transformation needs to be done exactly once or multiple times as part of a fixed-point computation. If it is a former kind of transformation, then call it from `VeritestingListener.runVeritesting`. If it is the latter kind of transformation, then call it from `FixedPointWrapper.executeFixedPointTransformations`. In either case, you will want to add it to the `gov.nasa.jpf.symbc.veritesting.ast.transformations` package. If the transformation is a static one (changes only the static representation of a region in JR IR), you will want to ensure you call it inside the `StaticRegion` constructor. 
-
-One important point to note for all JR transformations is that every region summary (represented as a `Stmt` inside `StaticRegion` or `DynamicRegion`) is immutable. Please try to maintain this design in new transformations because it helps examine the effect of each transformation on a region summary. 
-
 ## Understanding Java Ranger's modes
 Java Ranger can be run in 5 different modes as set up the [veritestingMode](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/VeritestingListener.VeritestingMode.html). `veritestingMode` specifies the path-merging features to be enabled with each higher number adding a new feature to the set of features enabled by the previous number. 
 * Setting `veritestingMode` to 1 runs vanilla SPF. 
