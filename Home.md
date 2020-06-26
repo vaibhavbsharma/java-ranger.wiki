@@ -2,7 +2,7 @@
 
 * Java Ranger (JR) avoids path explosion by summarizing fragment of code into a constraint that can be added on the path condition. 
 
-* The VeritestingListener class is the primarty entry point to understanding Java Ranger's implementation. Through this listener, JR intercepts symbolic branch instructions and attempts to merge paths by summarizing them as a constraint to be added on the path condition.
+* The primary entry point to Java Ranger's instantiation is the [VeritestingListener](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/VeritestingListener.html). It writes the region's outputs to local variables, fields, array entries, and the stack out. It also updates the path condition and advances SPF to the end of the region.
  
 * Main JR transformations happen in FixedPointWrapper Class, which iterates through different transformations until a fixed point on the summary is reached. These transformations are implemented using the visitor pattern. They are implemented in the following classes inside the gov.nasa.jpf.symbc.veritesting package except for the first class:
   - [gov.nasa.jpf.symbc.veritesting.ast.transformations.ssaToAst.CreateStaticRegions](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/ssaToAst/CreateStaticRegions.html): This is the class that, given a class' WALA IR representation, recovers the Java Ranger IR representation of the same static region. It essentially runs a topological sort on the CFG of the method. 
@@ -15,8 +15,6 @@
   - [SpfCasesPass1Visitor](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/SPFCases/SpfCasesPass1Visitor.html) and [SpfCasesPass2Visitor](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/SPFCases/SpfCasesPass2Visitor.html): identifies all exceptional statements in the region's JR IR representation and constructs conditions to explore each of the SPF cases using SPF, the baseline symbolic executor for Java Ranger
   - [LinearizationTransformation](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/linearization/LinearizationTransformation.html): removes all if-then-else statements from the region's JR IR representation
   - [AstToGreenVisitor](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/AstToGreen/AstToGreenVisitor.html): transforms the region's JR IR representation to a Green formula so that it can be written to the path condition
- 
-Apart from these transformations, the primary entry point to Java Ranger's instantiation is the [VeritestingListener](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/VeritestingListener.html). It writes the region's outputs to local variables, fields, array entries, and the stack out. It also updates the path condition and advances SPF to the end of the region.
 
 * JR also implements the single-path cases (called SPFCases in the implementation) through StaticChoiceGenerator, which allows JR to explore unsummarized behaviors of the region.
  
