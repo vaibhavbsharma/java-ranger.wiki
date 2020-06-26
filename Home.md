@@ -31,3 +31,11 @@
 When considering a new transformation to be added to Java Ranger, you should first ask yourself if this transformation needs to be done exactly once or multiple times as part of a fixed-point computation. If it is a former kind of transformation, then call it from `VeritestingListener.runVeritesting`. If it is the latter kind of transformation, then call it from `FixedPointWrapper.executeFixedPointTransformations`. In either case, you will want to add it to the `gov.nasa.jpf.symbc.veritesting.ast.transformations` package. If the transformation is a static one (changes only the static representation of a region in JR IR), you will want to ensure you call it inside the `StaticRegion` constructor. 
 
 One important point to note for all JR transformations is that every region summary (represented as a `Stmt` inside `StaticRegion` or `DynamicRegion`) is immutable. Please try to maintain this design in new transformations because it helps examine the effect of each transformation on a region summary. 
+
+## Understanding Java Ranger's modes
+Java Ranger can be run in 5 different modes as set up the [veritestingMode](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/VeritestingListener.VeritestingMode.html). `veritestingMode` specifies the path-merging features to be enabled with each higher number adding a new feature to the set of features enabled by the previous number. 
+* Setting `veritestingMode` to 1 runs vanilla SPF. 
+* Setting it to 2 enables path-merging for multi-path regions with no method calls and a single exit point. 
+* Setting it to 3 adds path-merging for multi-path regions that make method calls where the method can be summarized by Java Ranger. 
+* Setting it to 4 adds path-merging for multi-path regions with more than one exit point caused due to exceptional behavior and unsummarized method calls. 
+* Setting it to 5 adds path-merging for summarizing return instructions in multi-path regions by treating them as an additional exit point.
