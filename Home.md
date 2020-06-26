@@ -16,7 +16,7 @@
   - [LinearizationTransformation](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/linearization/LinearizationTransformation.html): removes all if-then-else statements from the region's JR IR representation
   - [AstToGreenVisitor](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/AstToGreen/AstToGreenVisitor.html): transforms the region's JR IR representation to a Green formula so that it can be written to the path condition
 
-* JR also implements the single-path cases (called SPFCases in the implementation) through StaticChoiceGenerator, which allows JR to explore unsummarized behaviors of the region.
+* JR also implements the single-path cases (called SPFCases in the implementation) through [StaticPCChoiceGenerator](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ChoiceGenerator/StaticPCChoiceGenerator.html), which allows JR to explore unsummarized behaviors of the region.
  
 * JR has two instances of the region, a [StaticRegion](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/ssaToAst/StaticRegion.html) and a [DynamicRegion](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/Environment/DynamicRegion.html). StaticRegion includes no runtime information and DynamicRegion is where instantiation-time information is found.
  Initially, JR creates the StaticRegion representing the fragment of the code that is about to be executed, this is done through the JITAnalysis. All Static Regions encounter are cached into VeritestingMain.veriRegions HashMap.
