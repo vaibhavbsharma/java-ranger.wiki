@@ -1,5 +1,7 @@
 # Understanding Java Ranger's source code
 
+This wiki is a supplemental resource to understanding Java Ranger's source code. The primary resource to understanding all things Java Ranger is here: [https://vaibhavbsharma.github.io/java-ranger/](https://vaibhavbsharma.github.io/java-ranger/)
+
 * Java Ranger (JR) avoids path explosion by summarizing fragment of code into a constraint that can be added on the path condition. 
 
 * The primary entry point to Java Ranger's instantiation is the [VeritestingListener](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/VeritestingListener.html). It writes the region's outputs to local variables, fields, array entries, and the stack out. It also updates the path condition and advances SPF to the end of the region.
