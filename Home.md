@@ -18,10 +18,10 @@
 
 * JR also implements the single-path cases (called SPFCases in the implementation) through StaticChoiceGenerator, which allows JR to explore unsummarized behaviors of the region.
  
-* JR has two instances of the region, a StaticRegion and a DynamicRegion. StaticRegion includes no runtime information and DynamicRegion is where instantiation-time information is found.
+* JR has two instances of the region, a [StaticRegion](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/ssaToAst/StaticRegion.html) and a [DynamicRegion](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ast/transformations/Environment/DynamicRegion.html). StaticRegion includes no runtime information and DynamicRegion is where instantiation-time information is found.
  Initially, JR creates the StaticRegion representing the fragment of the code that is about to be executed, this is done through the JITAnalysis. All Static Regions encounter are cached into VeritestingMain.veriRegions HashMap.
  
-* JR then applies different transformations on it using the FixedPointWrapper, to turn the static region into a dynamic one, and finally to turn the dynamic region into a constraint.
+* JR then applies different transformations on it using the [FixedPointWrapper](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/FixedPointWrapper.html), to turn the static region into a dynamic one, and finally to turn the dynamic region into a constraint.
  
 * Finally, JR decides which parts have not completely been summarized and creates a choice for them using StaticBranchChoiceGenerator.
 
