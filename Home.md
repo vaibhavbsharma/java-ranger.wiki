@@ -23,7 +23,7 @@
  
 * JR then applies different transformations on it using the [FixedPointWrapper](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/FixedPointWrapper.html), to turn the static region into a dynamic one, and finally to turn the dynamic region into a constraint.
  
-* Finally, JR decides which parts have not completely been summarized and creates a choice for them using StaticBranchChoiceGenerator.
+* Finally, JR decides which parts have not completely been summarized and creates a choice for them using [StaticBranchChoiceGenerator](https://vaibhavbsharma.github.io/java-ranger/docs/gov/nasa/jpf/symbc/veritesting/ChoiceGenerator/StaticBranchChoiceGenerator.html).
 
  * For more information please refer to the Java documentation of JR found here: [https://vaibhavbsharma.github.io/java-ranger/docs/index.html](https://vaibhavbsharma.github.io/java-ranger/docs/index.html). 
 
