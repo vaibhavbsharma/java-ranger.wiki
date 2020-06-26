@@ -1,4 +1,4 @@
-# Java Ranger Source Code Navigation
+# Understanding Java Ranger's source code
 
 * Java Ranger (JR) avoids path explosion by summarizing fragment of code into a constraint that can be added on the path condition. 
 
